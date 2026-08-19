@@ -16,7 +16,7 @@ function ScrollDemo() {
           <img src={tall('1043')} alt="" />
         </ScrollParallax>
       </div>
-      <p className="demo-note">speed -0.16 / 0.06 / 0.24 — scroll the page</p>
+      <p className="demo-note">speed -0.16 / 0.06 / 0.24, scroll the page</p>
     </div>
   );
 }
