@@ -107,6 +107,33 @@ describe('onFrame', () => {
   });
 });
 
+describe('a task that throws', () => {
+  it('leaves the rest of the page animating', () => {
+    const frames = useFakeFrames();
+    // The error is rethrown on a timer so it reaches the console. Swallow it
+    // here, otherwise it lands in the middle of some later test.
+    vi.stubGlobal('setTimeout', () => 0);
+
+    const stopBad = onFrame(() => {
+      throw new Error('user callback blew up');
+    });
+    let ticks = 0;
+    const stopGood = onFrame(() => {
+      ticks += 1;
+      return true;
+    });
+
+    frames.step(3);
+
+    expect(ticks).toBe(3);
+    expect(frameTaskCount()).toBe(1);
+    expect(isLoopRunning()).toBe(true);
+
+    stopBad();
+    stopGood();
+  });
+});
+
 describe('idle parking', () => {
   it('stops the loop once every task reports it has settled', () => {
     const frames = useFakeFrames();

@@ -26,7 +26,18 @@ function tick(now: number): void {
 
   let moving = false;
   tasks.forEach((task) => {
-    if (task(dt) === true) moving = true;
+    try {
+      if (task(dt) === true) moving = true;
+    } catch (error) {
+      // A task that throws used to take the whole page down with it: the frame
+      // id was never cleared, so `wake` thought the loop was still running and
+      // nothing ever restarted it. Drop the one bad task and rethrow outside
+      // the frame, where it shows up in the console like any other error.
+      tasks.delete(task);
+      setTimeout(() => {
+        throw error;
+      });
+    }
   });
 
   idle = moving ? 0 : idle + 1;

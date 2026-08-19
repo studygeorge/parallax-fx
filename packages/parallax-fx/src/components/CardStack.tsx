@@ -63,6 +63,16 @@ export function CardStack({
     let offsets: number[] = [];
     let measuredHeight = -1;
 
+    // `offsetTop` on a stuck card reports where it is stuck, not where it lives
+    // in the flow, so the sticking is switched off for the one read that finds
+    // the resting row and switched straight back. Nothing paints in between.
+    const restingOffsets = (cards: HTMLElement[]) => {
+      for (const card of cards) card.style.position = 'static';
+      const result = cards.map((card) => card.offsetTop);
+      for (const card of cards) card.style.position = 'sticky';
+      return result;
+    };
+
     const stop = onFrame(() => {
       if (!inView.current) return;
 
@@ -77,7 +87,7 @@ export function CardStack({
       // Resting positions only move when the layout reflows, and a reflow that
       // matters always changes the container's height.
       if (box.height !== measuredHeight || offsets.length !== cards.length) {
-        offsets = cards.map((card) => card.offsetTop);
+        offsets = restingOffsets(cards);
         measuredHeight = box.height;
       }
 
