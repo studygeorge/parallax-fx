@@ -10,6 +10,10 @@ dist/
 *.tgz
 .claude/
 
+# Written by scripts/build-registry.mjs from registry.json and the library source.
+apps/site/public/r/
+apps/site/public/llms.txt
+
 # Copied in by the package prepack step, the originals live at the repo root.
 packages/parallax-fx/README.md
 packages/parallax-fx/LICENSE

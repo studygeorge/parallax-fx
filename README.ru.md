@@ -38,6 +38,16 @@ import { Tilt3D } from 'parallax-fx';
 
 Это вся настройка. Каждый компонент проставляет стили инлайном и только на тот элемент, которым владеет сам.
 
+### Или скопировать один эффект к себе
+
+Если хочется владеть кодом, а не зависеть от него, каждый эффект лежит ещё и как элемент реестра shadcn:
+
+```bash
+npx shadcn@latest add https://studygeorge.github.io/parallax-fx/r/tilt-3d.json
+```
+
+Компонент положит в `components/parallax-fx/`, общий цикл в `lib/parallax-fx/`, импорты уже будут смотреть на ваши алиасы. Tailwind не нужен, здесь вообще нет классов. Полный список лежит в [/r/registry.json](https://studygeorge.github.io/parallax-fx/r/registry.json), а если каталог нужно отдать ассистенту, есть [llms.txt](https://studygeorge.github.io/parallax-fx/llms.txt).
+
 ## Эффекты
 
 | | Что делает |

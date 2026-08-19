@@ -1,0 +1,170 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "parallax-fx",
+  "homepage": "https://studygeorge.github.io/parallax-fx/",
+  "items": [
+    {
+      "name": "pfx-core",
+      "type": "registry:lib",
+      "title": "parallax-fx core",
+      "description": "The shared frame loop, the pointer store, the rect cache and the two hooks every effect leans on. Install this once and every other item drops on top of it.",
+      "files": [
+        { "path": "packages/parallax-fx/src/core/engine.ts", "type": "registry:lib" },
+        { "path": "packages/parallax-fx/src/core/math.ts", "type": "registry:lib" },
+        { "path": "packages/parallax-fx/src/core/rect.ts", "type": "registry:lib" },
+        { "path": "packages/parallax-fx/src/core/pointer.ts", "type": "registry:lib" },
+        { "path": "packages/parallax-fx/src/core/ssr.ts", "type": "registry:lib" },
+        { "path": "packages/parallax-fx/src/core/types.ts", "type": "registry:lib" },
+        { "path": "packages/parallax-fx/src/hooks/useReducedMotion.ts", "type": "registry:hook" },
+        { "path": "packages/parallax-fx/src/hooks/useInView.ts", "type": "registry:hook" }
+      ]
+    },
+    {
+      "name": "use-pointer",
+      "type": "registry:hook",
+      "title": "usePointer",
+      "description": "The normalised pointer position, shared with every other effect on the page. One pointermove listener no matter how many components ask.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/hooks/usePointer.ts", "type": "registry:hook" }]
+    },
+    {
+      "name": "use-mouse-parallax",
+      "type": "registry:hook",
+      "title": "useMouseParallax",
+      "description": "Pointer driven drift on any element, without a wrapper. Hand it a ref and it writes the transform.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/hooks/useMouseParallax.ts", "type": "registry:hook" }]
+    },
+    {
+      "name": "use-scroll-parallax",
+      "type": "registry:hook",
+      "title": "useScrollParallax",
+      "description": "Scroll driven offset measured from the middle of the viewport, so an element sits where you put it when it is centred.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/hooks/useScrollParallax.ts", "type": "registry:hook" }]
+    },
+    {
+      "name": "parallax-scene",
+      "type": "registry:ui",
+      "title": "ParallaxScene and ParallaxLayer",
+      "description": "Layers at different depths that drift under the pointer. One scene is one frame task however many layers you put inside it.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/ParallaxScene.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "tilt-3d",
+      "type": "registry:ui",
+      "title": "Tilt3D",
+      "description": "A card that tilts in 3D, with an optional highlight that moves with the pointer. Eases back to flat when the pointer leaves.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/Tilt3D.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "magnetic",
+      "type": "registry:ui",
+      "title": "Magnetic",
+      "description": "A button that leans towards the pointer as it gets close. The pull fades to nothing at the edge of the radius instead of snapping on.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/Magnetic.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "spotlight",
+      "type": "registry:ui",
+      "title": "Spotlight",
+      "description": "A soft light that follows the pointer across a card, and the light position in CSS custom properties if you want to drive something else with it.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/Spotlight.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:ui",
+      "title": "ImageTrail",
+      "description": "A trail of pictures spawned by pointer distance rather than by time, so the density is the same however fast the pointer moves.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/ImageTrail.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "parallax-window",
+      "type": "registry:ui",
+      "title": "ParallaxWindow",
+      "description": "A photo that drifts inside a fixed frame. The travel is clamped to the overflow, so a bare edge never slides into view.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/ParallaxWindow.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "cursor",
+      "type": "registry:ui",
+      "title": "Cursor",
+      "description": "A ring that trails the pointer and swells over links, with a dot that sits exactly where the pointer is. Only mounts on a real pointing device.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/Cursor.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "scroll-parallax",
+      "type": "registry:ui",
+      "title": "ScrollParallax",
+      "description": "Anything, given a scroll speed. Negative holds an element back, positive pushes it ahead.",
+      "registryDependencies": ["use-scroll-parallax"],
+      "files": [{ "path": "packages/parallax-fx/src/components/ScrollParallax.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "ken-burns",
+      "type": "registry:ui",
+      "title": "KenBurns",
+      "description": "A slideshow where each photo pushes in and drifts. Pan directions come from a fixed list rather than random, so the server and the client agree.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/KenBurns.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "curtain-reveal",
+      "type": "registry:ui",
+      "title": "CurtainReveal",
+      "description": "A moving mask that uncovers an element on entry. The mask and the content move in opposite directions, which is what separates it from a fade.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/CurtainReveal.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "sticky-scrub",
+      "type": "registry:ui",
+      "title": "StickyScrub",
+      "description": "A section that pins while you scroll and hands you its progress in a CSS custom property. The pinning is plain position sticky, so the browser holds it.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/StickyScrub.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:ui",
+      "title": "CardStack",
+      "description": "Cards that pin one after another and settle into a stack, shrinking and dimming as they get covered. One rect read per frame for the whole stack.",
+      "registryDependencies": ["pfx-core"],
+      "files": [
+        { "path": "packages/parallax-fx/src/core/stack.ts", "type": "registry:lib" },
+        { "path": "packages/parallax-fx/src/components/CardStack.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "title": "TextReveal",
+      "description": "A line of text arriving word by word or letter by letter. The whole string stays in aria-label and the pieces are hidden, so screen readers hear the sentence.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/TextReveal.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "scroll-progress",
+      "type": "registry:ui",
+      "title": "ScrollProgress",
+      "description": "A bar that fills with the page, or with one article. Follows the scrollbar rather than easing behind it.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/ScrollProgress.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "An endless ticker that never touches the frame loop. One repeating Web Animations API animation the browser runs on the compositor.",
+      "registryDependencies": ["pfx-core"],
+      "files": [{ "path": "packages/parallax-fx/src/components/Marquee.tsx", "type": "registry:ui" }]
+    }
+  ]
+}

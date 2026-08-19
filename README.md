@@ -38,6 +38,16 @@ import { Tilt3D } from 'parallax-fx';
 
 That is the whole setup. Every component styles itself inline and scopes those styles to the element it owns.
 
+### Or copy one effect into your project
+
+If you would rather own the code than depend on it, every effect is also a shadcn registry item:
+
+```bash
+npx shadcn@latest add https://studygeorge.github.io/parallax-fx/r/tilt-3d.json
+```
+
+That drops the component in `components/parallax-fx/` and the shared loop in `lib/parallax-fx/`, with the imports already pointing at your aliases. Tailwind is not required, since nothing here uses classes. The full list is at [/r/registry.json](https://studygeorge.github.io/parallax-fx/r/registry.json), and there is an [llms.txt](https://studygeorge.github.io/parallax-fx/llms.txt) if you want to hand the catalog to an assistant.
+
 ## The effects
 
 | | What it does |
