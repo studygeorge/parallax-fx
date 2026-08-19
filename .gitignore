@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.vite/
+.tsbuildinfo
+*.tsbuildinfo
+.env
+.env.local
+*.tgz
+.claude/
+
+# Copied in by the package prepack step, the originals live at the repo root.
+packages/parallax-fx/README.md
+packages/parallax-fx/LICENSE

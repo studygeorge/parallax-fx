@@ -1,0 +1,18 @@
+{
+  "name": "parallax-fx-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace site",
+    "build": "npm run build --workspace parallax-fx",
+    "build:site": "npm run build --workspace parallax-fx && npm run build --workspace site",
+    "test": "npm run test --workspace parallax-fx",
+    "typecheck": "npm run typecheck --workspace parallax-fx && npm run typecheck --workspace site"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

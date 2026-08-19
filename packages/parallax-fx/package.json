@@ -1,0 +1,74 @@
+{
+  "name": "parallax-fx",
+  "version": "0.1.0",
+  "description": "Pointer and scroll driven parallax effects for React. One shared rAF loop, no dependencies, no CSS import, SSR safe.",
+  "keywords": [
+    "react",
+    "parallax",
+    "mouse-parallax",
+    "scroll-parallax",
+    "tilt",
+    "3d-tilt",
+    "spotlight",
+    "magnetic",
+    "image-trail",
+    "ken-burns",
+    "animation",
+    "scroll-effects",
+    "ui-effects",
+    "requestanimationframe"
+  ],
+  "license": "MIT",
+  "author": "studygeorge",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/studygeorge/parallax-fx.git",
+    "directory": "packages/parallax-fx"
+  },
+  "homepage": "https://studygeorge.github.io/parallax-fx/",
+  "bugs": "https://github.com/studygeorge/parallax-fx/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepack": "node ./scripts/copy-docs.mjs",
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vite-plugin-dts": "^4.4.0",
+    "vitest": "^2.1.9"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
