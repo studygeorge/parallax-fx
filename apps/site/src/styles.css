@@ -28,7 +28,9 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip rather than hidden: hidden would turn the body into a scroll container
+     and every position: sticky on the page would quietly stop working. */
+  overflow-x: clip;
 }
 
 a {
@@ -590,6 +592,149 @@ pre {
   .scroll-strip__row {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- sticky scrub ---------- */
+
+.effect__stage--flow {
+  /* sticky children need a stage that is not its own scroll container */
+  overflow: visible;
+}
+
+.scrub {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 40px;
+}
+
+.scrub__inner {
+  width: min(660px, 100%);
+}
+
+.scrub__frame {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  transform: scale(calc(0.82 + var(--pfx-progress, 0) * 0.18));
+  filter: brightness(calc(0.4 + var(--pfx-progress, 0) * 0.6));
+}
+
+.scrub__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.scrub__meter {
+  margin-top: 24px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.scrub__meter span {
+  display: block;
+  height: 100%;
+  width: calc(var(--pfx-progress, 0) * 100%);
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+}
+
+.scrub__label {
+  margin: 12px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- card stack ---------- */
+
+.stack-demo {
+  padding: 30px 34px 40px;
+}
+
+.stack-demo__card {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 24px;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.stack-demo__card img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.stack-demo__card div {
+  padding: 24px 28px 24px 0;
+}
+
+.stack-demo__card p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  .stack-demo__card {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-demo__card div {
+    padding: 0 22px 24px;
+  }
+}
+
+/* ---------- text reveal ---------- */
+
+.reveal-demo h3 {
+  font-size: clamp(26px, 4.2vw, 44px);
+}
+
+.reveal-demo p {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* ---------- marquee ---------- */
+
+.marquee-demo {
+  position: relative;
+  padding: 34px 0 52px;
+}
+
+.marquee-demo img {
+  display: block;
+  width: 118px;
+  height: 152px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+}
+
+/* ---------- cursor ---------- */
+
+.cursor-demo {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.cursor-demo p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 62ch;
 }
 
 /* ---------- footer ---------- */

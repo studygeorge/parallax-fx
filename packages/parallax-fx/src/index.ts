@@ -25,6 +25,24 @@ export type { KenBurnsProps } from './components/KenBurns';
 export { CurtainReveal } from './components/CurtainReveal';
 export type { CurtainRevealProps, RevealDirection } from './components/CurtainReveal';
 
+export { StickyScrub } from './components/StickyScrub';
+export type { StickyScrubProps } from './components/StickyScrub';
+
+export { TextReveal } from './components/TextReveal';
+export type { TextRevealProps, SplitBy, TextRevealTag } from './components/TextReveal';
+
+export { CardStack } from './components/CardStack';
+export type { CardStackProps } from './components/CardStack';
+
+export { ScrollProgress } from './components/ScrollProgress';
+export type { ScrollProgressProps } from './components/ScrollProgress';
+
+export { Marquee } from './components/Marquee';
+export type { MarqueeProps, MarqueeDirection } from './components/Marquee';
+
+export { Cursor } from './components/Cursor';
+export type { CursorProps } from './components/Cursor';
+
 export { useMouseParallax } from './hooks/useMouseParallax';
 export type { MouseParallaxOptions } from './hooks/useMouseParallax';
 

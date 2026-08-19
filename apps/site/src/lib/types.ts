@@ -9,5 +9,7 @@ export interface Effect {
   code: string;
   /** A prompt you can hand to an AI assistant to get the same thing in your own project. */
   prompt: string;
+  /** Extra class on the stage. Sticky demos need one without `overflow: hidden`. */
+  stageClassName?: string;
   Demo: ComponentType;
 }

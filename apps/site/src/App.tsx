@@ -1,4 +1,4 @@
-import { Magnetic, ParallaxLayer, ParallaxScene } from 'parallax-fx';
+import { Magnetic, ParallaxLayer, ParallaxScene, ScrollProgress } from 'parallax-fx';
 import { CopyPanel } from './components/CopyPanel';
 import { effects } from './effects';
 import { tall, wide } from './lib/images';
@@ -33,7 +33,7 @@ function Hero() {
               parallax<em>-fx</em>
             </h1>
             <p className="hero__lead">
-              Nine pointer and scroll effects for React that share a single animation loop. No
+              Fifteen pointer and scroll effects for React that share a single animation loop. No
               dependencies, no stylesheet to import, and every one of them steps aside when the
               visitor asks for less motion.
             </p>
@@ -143,7 +143,7 @@ function Install() {
 }
 
 function EffectBlock({ effect }: { effect: (typeof effects)[number] }) {
-  const { id, title, badge, tagline, code, prompt, Demo } = effect;
+  const { id, title, badge, tagline, code, prompt, stageClassName, Demo } = effect;
 
   return (
     <section className="effect" id={id}>
@@ -156,7 +156,7 @@ function EffectBlock({ effect }: { effect: (typeof effects)[number] }) {
           <span className="effect__badge">{badge}</span>
         </div>
 
-        <div className="effect__stage">
+        <div className={stageClassName ? `effect__stage ${stageClassName}` : 'effect__stage'}>
           <Demo />
         </div>
 
@@ -187,6 +187,8 @@ export default function App() {
         </div>
       </nav>
 
+      <ScrollProgress color="linear-gradient(90deg, var(--accent), var(--accent-warm))" />
+
       <main id="top">
         <Hero />
         <Intro />
@@ -196,7 +198,7 @@ export default function App() {
           <div className="shell">
             <div className="band__head">
               <p className="eyebrow">the set</p>
-              <h2>Nine effects, each with the prompt that builds it</h2>
+              <h2>Fifteen effects, each with the prompt that builds it</h2>
               <p className="band__lead">
                 Every block below is running live on this page. The code panel is what the demo
                 actually uses, and the prompt panel is there if you would rather have an assistant

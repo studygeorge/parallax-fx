@@ -1,6 +1,6 @@
 # parallax-fx
 
-Nine pointer and scroll effects for React that share a single animation loop.
+Fifteen pointer and scroll effects for React that share a single animation loop.
 
 [![npm](https://img.shields.io/npm/v/parallax-fx.svg)](https://www.npmjs.com/package/parallax-fx)
 [![bundle](https://img.shields.io/bundlephobia/minzip/parallax-fx)](https://bundlephobia.com/package/parallax-fx)
@@ -48,9 +48,15 @@ That is the whole setup. Every component styles itself inline and scopes those s
 | `Spotlight` | A soft light that follows the pointer across a card |
 | `ImageTrail` | A trail of pictures spawned by pointer distance |
 | `ParallaxWindow` | A photo that drifts inside a fixed frame |
+| `Cursor` | A ring that trails the pointer and swells over links |
 | `ScrollParallax` | Anything, given a scroll speed |
 | `KenBurns` | A slideshow where each photo pushes in and drifts |
 | `CurtainReveal` | A moving mask that uncovers an element on entry |
+| `StickyScrub` | A section that pins while you scroll, and hands you its progress |
+| `CardStack` | Cards that pin one after another and settle into a stack |
+| `TextReveal` | A line of text arriving word by word or letter by letter |
+| `ScrollProgress` | A bar that fills with the page, or with one article |
+| `Marquee` | An endless ticker that never touches the frame loop |
 
 And the hooks, if you want the motion without the wrapper element: `useMouseParallax`, `useScrollParallax`, `useScrollProgress`, `usePointer`, `useReducedMotion`, `useInViewFlag`.
 
@@ -120,6 +126,36 @@ Negative holds an element back, positive pushes it ahead. The offset is measured
 ```
 
 The mask and the content move in opposite directions. That small counter movement is what separates it from a plain fade.
+
+### Pin a section and scrub it
+
+```tsx
+<StickyScrub length={2}>
+  <figure style={{ transform: 'scale(calc(0.85 + var(--pfx-progress) * 0.15))' }}>
+    <img src="/fjord.jpg" alt="" />
+  </figure>
+</StickyScrub>
+```
+
+This is the one people usually install GSAP for. The pinning itself is plain `position: sticky`, so the browser holds the panel and nothing can drift out of sync, and the only thing measured per frame is the outer container. Progress from 0 to 1 lands in `--pfx-progress`, so most of the time you never write a callback at all.
+
+### Text that arrives in pieces
+
+```tsx
+<TextReveal as="h2" by="word" text="Split the words, keep the sentence" />
+```
+
+Splitting text is where most implementations quietly break screen readers: once the words are separate elements they get announced as separate fragments. The wrapper keeps the whole string in `aria-label` and every piece is hidden from the accessibility tree, so what is read out is exactly what you passed in.
+
+### Endless ticker
+
+```tsx
+<Marquee speed={40} gap={48} pauseOnHover fade={80}>
+  {logos.map((src) => <img key={src} src={src} alt="" />)}
+</Marquee>
+```
+
+No frame loop here at all. The track gets one repeating Web Animations API animation, which the browser runs on the compositor, so a marquee costs the same whether the tab is busy or idle. The number of copies is measured from the container, so a wide screen gets more and a narrow one does not carry markup it will never show.
 
 ### Just the hook
 
